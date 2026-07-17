@@ -8,18 +8,15 @@
   <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
   <style>
-    /* ========== ESTILOS GERAIS ========== */
+    /* ========== ESTILOS (mesmo CSS anterior, mantido) ========== */
     * { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI',Roboto,sans-serif; }
     body { background:#0a0a1a; color:#f0e6d0; min-height:100vh; overflow-x:hidden; }
-
-    /* ========== LOGIN ========== */
     #loginScreen {
       position:fixed; top:0; left:0; width:100%; height:100%; background:#0a0a1a;
       display:flex; justify-content:center; align-items:center; z-index:9999; padding:20px;
       overflow:hidden;
     }
     #loginScreen.hidden { display:none; }
-
     .game-icons-bg {
       position:absolute; top:0; left:0; width:100%; height:100%;
       pointer-events:none; z-index:0; overflow:hidden;
@@ -38,7 +35,6 @@
     .game-icons-bg .icon-float:nth-child(8) { left:88%; top:70%; animation-duration:13s; font-size:3rem; opacity:0.09; }
     .game-icons-bg .icon-float:nth-child(9) { left:48%; top:45%; animation-duration:20s; font-size:4rem; opacity:0.06; }
     .game-icons-bg .icon-float:nth-child(10) { left:72%; top:85%; animation-duration:9s; font-size:2rem; opacity:0.18; }
-
     @keyframes floatIcon {
       0% { transform:translateY(0px) rotate(0deg) scale(1); }
       25% { transform:translateY(-30px) rotate(5deg) scale(1.05); }
@@ -46,7 +42,6 @@
       75% { transform:translateY(25px) rotate(4deg) scale(1.02); }
       100% { transform:translateY(0px) rotate(0deg) scale(1); }
     }
-
     .login-box {
       position:relative; z-index:1;
       background:linear-gradient(145deg,#1a1a2e,#0f0f20);
@@ -63,7 +58,6 @@
     .login-box input, .login-box select { width:100%; padding:12px 16px; border-radius:12px; background:#0a0a1a; border:1px solid #2a2a4a; color:#f0e6d0; font-size:15px; transition:border 0.3s; }
     .login-box input:focus, .login-box select:focus { border-color:#d4af37; outline:none; }
     .login-box .error-msg { color:#e74c3c; font-size:13px; margin-top:6px; display:none; }
-
     .login-tabs {
       display:flex; gap:8px; margin-bottom:16px;
     }
@@ -75,10 +69,8 @@
       background:#d4af37; color:#0a0a1a; border-color:#d4af37; box-shadow:0 0 20px rgba(212,175,55,0.3);
     }
     .login-tabs .tab-btn:hover { transform:translateY(-2px); }
-
     .login-fields .mode { display:block; }
     .login-fields .mode.hidden { display:none; }
-
     .login-actions {
       display:flex; gap:12px; margin-top:20px;
     }
@@ -92,36 +84,78 @@
       opacity:0; transition:opacity 0.4s; pointer-events:none;
     }
     .login-actions .btn:hover::after { opacity:1; }
-
     .btn-criar {
       background:linear-gradient(135deg,#f7971e,#ffd200); color:#0a0a1a;
       box-shadow:0 0 30px rgba(247,151,30,0.3); animation:glow-criar 2s infinite alternate;
     }
     @keyframes glow-criar { 0% { box-shadow:0 0 15px rgba(247,151,30,0.2); } 100% { box-shadow:0 0 50px rgba(247,151,30,0.6); } }
     .btn-criar:hover { transform:scale(1.05); box-shadow:0 0 70px rgba(247,151,30,0.8); }
-
     .btn-login {
       background:linear-gradient(135deg,#00b894,#00cec9); color:#0a0a1a;
       box-shadow:0 0 30px rgba(0,206,201,0.3); animation:glow-login 2s infinite alternate;
     }
     @keyframes glow-login { 0% { box-shadow:0 0 15px rgba(0,206,201,0.2); } 100% { box-shadow:0 0 50px rgba(0,206,201,0.6); } }
     .btn-login:hover { transform:scale(1.05); box-shadow:0 0 70px rgba(0,206,201,0.8); }
-
     .login-box .forgot-link { display:block; text-align:right; font-size:13px; color:#8880a0; margin-top:12px; cursor:pointer; transition:color 0.3s; }
     .login-box .forgot-link:hover { color:#d4af37; }
 
-    /* ========== APP ========== */
+    .login-bubbles {
+      position:absolute; top:0; left:0; width:100%; height:100%;
+      pointer-events:none; z-index:0;
+      overflow:hidden;
+    }
+    .login-bubble {
+      position:absolute; background:rgba(212,175,55,0.08);
+      border:1px solid rgba(212,175,55,0.15);
+      border-radius:30px; padding:8px 16px;
+      font-size:12px; color:#d4af37;
+      backdrop-filter:blur(2px);
+      white-space:nowrap;
+      animation:bubbleFloat linear infinite;
+      box-shadow:0 4px 20px rgba(0,0,0,0.3);
+      display:flex; align-items:center; gap:6px;
+      opacity:0.7;
+    }
+    .login-bubble i { font-size:14px; }
+    .login-bubble .highlight { color:#f7d875; font-weight:700; }
+    @keyframes bubbleFloat {
+      0% { transform:translateY(0px) translateX(0px) scale(1); opacity:0.4; }
+      25% { transform:translateY(-30px) translateX(10px) scale(1.05); opacity:0.8; }
+      50% { transform:translateY(10px) translateX(-10px) scale(0.95); opacity:0.6; }
+      75% { transform:translateY(-20px) translateX(15px) scale(1.02); opacity:0.9; }
+      100% { transform:translateY(0px) translateX(0px) scale(1); opacity:0.4; }
+    }
+
+    #notificationContainer {
+      position:fixed; top:20px; right:20px; z-index:9999;
+      display:flex; flex-direction:column; gap:10px;
+      max-width:350px;
+      width:100%;
+      pointer-events:none;
+    }
+    .notification-item {
+      padding:14px 24px; border-radius:12px; color:#fff; font-weight:600;
+      box-shadow:0 8px 30px rgba(0,0,0,0.6);
+      transform:translateX(120%);
+      animation:slideIn 0.5s forwards, slideOut 0.5s forwards 2.5s;
+      pointer-events:auto;
+      backdrop-filter:blur(4px);
+    }
+    .notification-item.success { background:linear-gradient(135deg,#2e7d32,#388e3c); }
+    .notification-item.error { background:linear-gradient(135deg,#b71c1c,#c62828); }
+    .notification-item.warning { background:linear-gradient(135deg,#f7971e,#ffd200); color:#0a0a1a; }
+    .notification-item.info { background:linear-gradient(135deg,#1a1a2e,#2a2a4a); }
+    @keyframes slideIn { 0% { transform:translateX(120%); opacity:0; } 100% { transform:translateX(0); opacity:1; } }
+    @keyframes slideOut { 0% { transform:translateX(0); opacity:1; } 100% { transform:translateX(120%); opacity:0; } }
+
     .app-wrapper { display:none; }
     .app-wrapper.active { display:block; }
-
     .app-header { background:linear-gradient(135deg,#1a1a2e,#16213e); padding:16px 20px; display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid #d4af37; box-shadow:0 4px 30px rgba(212,175,55,0.3); position:sticky; top:0; z-index:10; }
     .app-header h1 { font-size:22px; font-weight:700; color:#d4af37; text-shadow:0 0 20px rgba(212,175,55,0.5); letter-spacing:1px; cursor:default; user-select:none; }
     .app-header .percent-badge { background:#2a2a4a; padding:6px 16px; border-radius:30px; border:1px solid #d4af37; font-weight:bold; color:#d4af37; font-size:14px; box-shadow:0 0 15px rgba(212,175,55,0.2); animation:pulse-glow 2s infinite; }
     @keyframes pulse-glow { 0%,100% { box-shadow:0 0 5px rgba(212,175,55,0.2); } 50% { box-shadow:0 0 25px rgba(212,175,55,0.6); } }
-
     .container { padding:16px; padding-bottom:80px; }
 
-    /* ========== BANNER ========== */
     .banner-carousel { position:relative; border-radius:20px; overflow:hidden; margin-bottom:20px; border:1px solid rgba(212,175,55,0.2); background:#111128; box-shadow:0 8px 32px rgba(0,0,0,0.6); min-height:220px; }
     .banner-slides-wrapper { position:relative; width:100%; min-height:220px; }
     .banner-slide { display:none; width:100%; padding:20px; text-align:center; position:relative; min-height:220px; flex-direction:column; align-items:center; justify-content:center; background:radial-gradient(circle at 30% 30%, rgba(212,175,55,0.05), transparent 70%); }
@@ -141,7 +175,6 @@
     .banner-dots .dot { width:10px; height:10px; border-radius:50%; background:#3a3a5a; cursor:pointer; transition:0.3s; border:none; }
     .banner-dots .dot.active { background:#d4af37; box-shadow:0 0 15px rgba(212,175,55,0.5); transform:scale(1.2); }
 
-    /* ========== CARDS ========== */
     .card { background:rgba(26,26,46,0.85); border-radius:20px; padding:18px; margin-bottom:18px; border:1px solid rgba(212,175,55,0.2); backdrop-filter:blur(8px); box-shadow:0 8px 32px rgba(0,0,0,0.6); transition:transform 0.3s ease, box-shadow 0.3s ease; }
     .card:hover { transform:translateY(-3px); box-shadow:0 12px 40px rgba(212,175,55,0.15); }
     .card-title { font-size:16px; font-weight:600; color:#d4af37; margin-bottom:12px; display:flex; align-items:center; gap:8px; text-shadow:0 0 10px rgba(212,175,55,0.2); }
@@ -179,6 +212,9 @@
     .btn-saque { background:linear-gradient(135deg,#00b894,#00cec9); color:#0a0a1a; border:none; box-shadow:0 0 30px rgba(0,206,201,0.4); animation:glow-saque 2s infinite alternate; font-weight:700; padding:12px 30px; font-size:16px; }
     @keyframes glow-saque { 0% { box-shadow:0 0 15px rgba(0,206,201,0.3); } 100% { box-shadow:0 0 60px rgba(0,206,201,0.7),0 0 120px rgba(0,206,201,0.2); } }
     .btn-saque:hover { transform:scale(1.08); box-shadow:0 0 80px rgba(0,206,201,0.8); }
+    .btn-feedback { background:linear-gradient(135deg,#8e44ad,#9b59b6); color:#fff; border:none; box-shadow:0 0 30px rgba(142,68,173,0.4); animation:glow-feedback 2s infinite alternate; font-weight:700; padding:12px 30px; font-size:16px; }
+    @keyframes glow-feedback { 0% { box-shadow:0 0 15px rgba(142,68,173,0.3); } 100% { box-shadow:0 0 60px rgba(142,68,173,0.7),0 0 120px rgba(142,68,173,0.2); } }
+    .btn-feedback:hover { transform:scale(1.08); box-shadow:0 0 80px rgba(142,68,173,0.8); }
 
     .floating-aviator-btn { position:fixed; bottom:95px; right:20px; z-index:999; background:linear-gradient(135deg,#d4af37,#f7d875); color:#0a0a1a; border:none; border-radius:50px; padding:14px 24px; font-weight:800; font-size:16px; box-shadow:0 4px 30px rgba(212,175,55,0.6); cursor:pointer; transition:all 0.3s ease; display:flex; align-items:center; gap:12px; animation:pulse-float 2.5s infinite; letter-spacing:1px; text-transform:uppercase; }
     .floating-aviator-btn i { font-size:20px; }
@@ -269,7 +305,6 @@
     .validation-msg { background:rgba(212,175,55,0.1); border:1px solid #d4af37; border-radius:12px; padding:12px 16px; color:#d4af37; font-weight:600; text-align:center; margin:8px 0; font-size:14px; }
     .validation-msg i { margin-right:8px; }
 
-    /* ========== ADMIN ========== */
     .admin-section { background:#111128; border-radius:16px; padding:16px; margin-top:12px; border:1px solid #3a3a5a; }
     .admin-section label { display:block; font-size:13px; color:#b0a8c0; margin-top:10px; }
     .admin-section input, .admin-section textarea { width:100%; padding:10px; border-radius:10px; background:#0a0a1a; border:1px solid #2a2a4a; color:#f0e6d0; margin-top:4px; }
@@ -290,7 +325,10 @@
     .file-input-wrapper .custom-file-btn:hover { background:#3a3a5a; }
     .file-input-wrapper .file-name { font-size:11px; color:#666; max-width:120px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 
-    .reset-request-item, .saque-request-item, .user-item { background:#0d0d20; border-radius:10px; padding:10px; margin-bottom:8px; border:1px solid #2a2a4a; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; }
+    .reset-request-item, .saque-request-item, .user-item, .feedback-item {
+      background:#0d0d20; border-radius:10px; padding:10px; margin-bottom:8px; border:1px solid #2a2a4a;
+      display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;
+    }
     .user-item .info { font-size:13px; color:#b0a8c0; flex:1; min-width:150px; }
     .user-item .info strong { color:#d4af37; }
     .user-item .actions { display:flex; gap:6px; flex-wrap:wrap; }
@@ -298,12 +336,8 @@
     .user-item .senha { background:#1a1a2e; padding:2px 12px; border-radius:20px; color:#d4af37; font-weight:700; font-size:13px; }
     .user-item .percent { background:#1a1a2e; padding:2px 12px; border-radius:20px; color:#2ecc71; font-weight:700; font-size:13px; }
 
-    .notification { position:fixed; top:20px; right:20px; z-index:9999; padding:14px 24px; border-radius:12px; color:#fff; font-weight:600; box-shadow:0 8px 30px rgba(0,0,0,0.6); transform:translateX(150%); transition:transform 0.5s ease; max-width:350px; }
-    .notification.show { transform:translateX(0); }
-    .notification.success { background:linear-gradient(135deg,#2e7d32,#388e3c); }
-    .notification.error { background:linear-gradient(135deg,#b71c1c,#c62828); }
-    .notification.warning { background:linear-gradient(135deg,#f7971e,#ffd200); color:#0a0a1a; }
-    .notification.info { background:linear-gradient(135deg,#1a1a2e,#2a2a4a); }
+    .admin-password-section { background:#0d0d20; border-radius:12px; padding:14px; margin-top:12px; border:1px solid #2a2a4a; }
+    .admin-password-section label { margin-top:6px; }
 
     @media (max-width:480px) {
       .games-grid { grid-template-columns:repeat(auto-fill, minmax(65px,1fr)); gap:10px; }
@@ -322,15 +356,16 @@
       .user-item .actions { justify-content:center; }
       .admin-tabs .admin-tab-btn { font-size:10px; padding:4px 10px; }
       .login-actions { flex-direction:column; }
+      .login-bubble { font-size:10px; padding:6px 12px; }
     }
   </style>
 </head>
 <body>
 
-<!-- ========== NOTIFICAÇÃO ========== -->
-<div id="notification" class="notification"></div>
+<!-- ========== NOTIFICAÇÕES ========== -->
+<div id="notificationContainer"></div>
 
-<!-- ========== TELA DE LOGIN REORGANIZADA ========== -->
+<!-- ========== LOGIN ========== -->
 <div id="loginScreen">
   <div class="game-icons-bg">
     <span class="icon-float">🎰</span><span class="icon-float">🃏</span>
@@ -340,42 +375,34 @@
     <span class="icon-float">🛩️</span><span class="icon-float">🚁</span>
   </div>
 
+  <div class="login-bubbles" id="loginBubbles"></div>
+
   <div class="login-box">
     <h1>🎰 GAME LOBBY 3D</h1>
     <p class="subtitle">Entre e comece a ganhar</p>
     <div id="loginError" class="error-msg"></div>
 
-    <!-- Abas -->
     <div class="login-tabs">
       <button class="tab-btn active" id="tabLogin" data-mode="login">🔐 Entrar</button>
       <button class="tab-btn" id="tabCadastro" data-mode="cadastro">📝 Criar Conta</button>
     </div>
 
-    <!-- Campos dinâmicos -->
     <div class="login-fields" id="loginFields">
-      <!-- Modo Login -->
       <div class="mode" id="loginMode">
         <label>📱 Número de telefone</label>
         <input type="text" id="loginNumero" placeholder="+258 84 123 4567">
-
         <label>🔑 Senha</label>
         <input type="password" id="loginSenha" placeholder="********">
       </div>
-
-      <!-- Modo Cadastro -->
       <div class="mode hidden" id="cadastroMode">
         <label>👤 Nome completo</label>
         <input type="text" id="loginNome" placeholder="Seu nome">
-
         <label>📱 Número de telefone</label>
         <input type="text" id="loginNumeroCad" placeholder="+258 84 123 4567">
-
         <label>🔑 Senha</label>
         <input type="password" id="loginSenhaCad" placeholder="********">
-
         <label>🔑 Confirmar senha</label>
         <input type="password" id="loginConfirmSenha" placeholder="********">
-
         <label>🌍 País</label>
         <select id="loginCountry">
           <option value="MZ" selected>🇲🇿 Moçambique</option>
@@ -387,7 +414,6 @@
       </div>
     </div>
 
-    <!-- Botões -->
     <div class="login-actions">
       <button class="btn btn-criar" id="btnCriarConta">📝 Criar Conta</button>
       <button class="btn btn-login" id="btnLogin">🚀 Entrar</button>
@@ -424,6 +450,14 @@
         </button>
         <button class="btn btn-saque" id="btnSaque" style="width:100%; justify-content:center; padding:14px;">
           <i class="fas fa-percent"></i> Solicitar Saque
+        </button>
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:18px;">
+        <button class="btn btn-success" id="btnConvites" style="width:100%; justify-content:center; padding:14px;" onclick="navigateTo('invite')">
+          <i class="fas fa-users"></i> Convidar
+        </button>
+        <button class="btn btn-feedback" id="btnFeedback" style="width:100%; justify-content:center; padding:14px;">
+          <i class="fas fa-comment-dots"></i> Caixa de Reclamações
         </button>
       </div>
 
@@ -484,7 +518,7 @@
             Percentual atual: <strong style="color:#d4af37;" id="percentDisplay">0%</strong>
           </p>
           <p style="color:#8880a0; font-size:13px;" id="countryMethodsDisplay">
-            🇲🇿 Métodos disponíveis: M-Pesa, E-Mola, Depósito Bancário
+            🇲🇿 Métodos disponíveis: M-Pesa, E-Mola, Transferência Bancária
           </p>
           <p style="color:#e74c3c; font-size:12px; background:rgba(231,76,60,0.1); padding:8px 16px; border-radius:10px;">
             ⚠️ Apenas usuários com <strong>200%</strong> podem solicitar saque.
@@ -565,17 +599,36 @@
             <button class="admin-tab-btn" data-admin-tab="saques">💰 Saques</button>
             <button class="admin-tab-btn" data-admin-tab="resets">🔑 Resets</button>
             <button class="admin-tab-btn" data-admin-tab="banners">🖼️ Banners</button>
+            <button class="admin-tab-btn" data-admin-tab="feedbacks">📩 Feedbacks</button>
           </div>
 
           <div class="admin-tab-content active" data-admin-content="config">
-            <label>🔗 Olabet</label><input type="url" id="adminOlabet">
-            <label>🔗 Placard</label><input type="url" id="adminPlacard">
-            <label>🔗 888bet</label><input type="url" id="admin888bet">
-            <label>🔗 ElefanteBet</label><input type="url" id="adminElefante">
-            <label>🔗 PrideBet</label><input type="url" id="adminPride">
+            <h4 style="color:#d4af37;">🔗 Links das Plataformas</h4>
+            <label>Olabet</label><input type="url" id="adminOlabet">
+            <label>Placard</label><input type="url" id="adminPlacard">
+            <label>888bet</label><input type="url" id="admin888bet">
+            <label>ElefanteBet</label><input type="url" id="adminElefante">
+            <label>PrideBet</label><input type="url" id="adminPride">
             <label>📞 Suporte</label><input type="url" id="adminSupport">
             <label>💬 WhatsApp</label><input type="url" id="adminWhatsapp">
-            <button class="btn btn-primary" id="adminSave" style="width:100%; margin-top:12px;"><i class="fas fa-save"></i> Salvar</button>
+
+            <h4 style="color:#d4af37; margin-top:16px;">🔗 Redes Sociais e Mentoria</h4>
+            <label>YouTube (Canal)</label><input type="url" id="adminYoutube" placeholder="https://www.youtube.com/c/seu-canal">
+            <label>Facebook</label><input type="url" id="adminFacebook" placeholder="https://www.facebook.com/seu-perfil">
+            <label>Twitter / X</label><input type="url" id="adminTwitter" placeholder="https://twitter.com/seu-perfil">
+            <label>Instagram</label><input type="url" id="adminInstagram" placeholder="https://www.instagram.com/seu-perfil">
+            <label>LinkedIn</label><input type="url" id="adminLinkedin" placeholder="https://www.linkedin.com/in/seu-perfil">
+
+            <div class="admin-password-section">
+              <h4 style="color:#d4af37;">🔐 Senha do Administrador</h4>
+              <label>Nova Senha</label>
+              <input type="password" id="adminNewPasswordField" placeholder="Digite a nova senha">
+              <label>Confirmar Nova Senha</label>
+              <input type="password" id="adminConfirmPasswordField" placeholder="Confirme a nova senha">
+              <button class="btn btn-primary" id="adminChangePasswordBtn" style="margin-top:8px; width:100%;"><i class="fas fa-key"></i> Alterar Senha</button>
+            </div>
+
+            <button class="btn btn-primary" id="adminSave" style="width:100%; margin-top:12px;"><i class="fas fa-save"></i> Salvar Configurações</button>
           </div>
 
           <div class="admin-tab-content" data-admin-content="users">
@@ -596,6 +649,11 @@
           <div class="admin-tab-content" data-admin-content="banners">
             <div id="bannerAdminList"></div>
             <button class="btn btn-primary" id="addBannerBtn" style="margin-top:8px;"><i class="fas fa-plus"></i> Adicionar Banner</button>
+          </div>
+
+          <div class="admin-tab-content" data-admin-content="feedbacks">
+            <h4 style="color:#d4af37;">📩 Mensagens dos Usuários</h4>
+            <div id="feedbackList"><p style="color:#666; font-size:13px;">Nenhum feedback pendente</p></div>
           </div>
 
         </div>
@@ -622,22 +680,21 @@
   <div class="modal-box social-modal">
     <h2><i class="fas fa-plane" style="color:#d4af37;"></i> MENTORIA AVIATOR</h2>
     <p>Aprenda estratégias e maximize seus ganhos!</p>
-    <a href="https://www.youtube.com/seu-canal" target="_blank" class="btn-youtube-channel">
+    <a href="#" target="_blank" class="btn-youtube-channel" id="socialYoutubeBtn">
       <i class="fab fa-youtube"></i> INSCREVA-SE NO CANAL
     </a>
     <div style="margin:18px 0 8px; color:#b0a8c0; font-size:14px;">📱 Redes Sociais</div>
     <div class="social-grid">
-      <a href="https://www.facebook.com/seu-perfil" target="_blank" class="facebook"><i class="fab fa-facebook"></i><span class="label">Facebook</span></a>
-      <a href="https://www.youtube.com/seu-canal" target="_blank" class="youtube"><i class="fab fa-youtube"></i><span class="label">YouTube</span></a>
-      <a href="https://twitter.com/seu-perfil" target="_blank" class="twitter"><i class="fab fa-twitter"></i><span class="label">Twitter</span></a>
-      <a href="https://www.instagram.com/seu-perfil" target="_blank" class="instagram"><i class="fab fa-instagram"></i><span class="label">Instagram</span></a>
-      <a href="https://www.linkedin.com/in/seu-perfil" target="_blank" class="linkedin"><i class="fab fa-linkedin"></i><span class="label">LinkedIn</span></a>
+      <a href="#" target="_blank" id="socialFacebook" class="facebook"><i class="fab fa-facebook"></i><span class="label">Facebook</span></a>
+      <a href="#" target="_blank" id="socialYoutube" class="youtube"><i class="fab fa-youtube"></i><span class="label">YouTube</span></a>
+      <a href="#" target="_blank" id="socialTwitter" class="twitter"><i class="fab fa-twitter"></i><span class="label">Twitter</span></a>
+      <a href="#" target="_blank" id="socialInstagram" class="instagram"><i class="fab fa-instagram"></i><span class="label">Instagram</span></a>
+      <a href="#" target="_blank" id="socialLinkedin" class="linkedin"><i class="fab fa-linkedin"></i><span class="label">LinkedIn</span></a>
     </div>
     <button class="btn btn-cancel-modal" id="closeSocialModal">Fechar</button>
   </div>
 </div>
 
-<!-- Depósito -->
 <div class="modal-overlay" id="depositoModal">
   <div class="modal-box">
     <h2>💰 Depósito</h2>
@@ -651,7 +708,6 @@
   </div>
 </div>
 
-<!-- Saque -->
 <div class="modal-overlay" id="saqueModal">
   <div class="modal-box">
     <h2>💸 Solicitar Saque</h2>
@@ -672,7 +728,6 @@
   </div>
 </div>
 
-<!-- Reset de senha (usuário) -->
 <div class="modal-overlay" id="resetModal">
   <div class="modal-box">
     <h2>🔑 Reset de Senha</h2>
@@ -683,7 +738,6 @@
   </div>
 </div>
 
-<!-- Platforma (jogos) -->
 <div class="modal-overlay" id="platformModal">
   <div class="modal-box">
     <h2>🎯 Escolha sua ação</h2>
@@ -697,7 +751,6 @@
   </div>
 </div>
 
-<!-- VIP em breve -->
 <div class="modal-overlay" id="vipModal">
   <div class="modal-box" style="border-color:#b71c1c;">
     <h2 style="color:#b71c1c;">🔒 EM BREVE</h2>
@@ -707,7 +760,6 @@
   </div>
 </div>
 
-<!-- Admin password -->
 <div class="modal-overlay" id="passwordModal">
   <div class="modal-box">
     <h2>🔐 Acesso Admin</h2>
@@ -718,7 +770,6 @@
   </div>
 </div>
 
-<!-- Admin reset -->
 <div class="modal-overlay" id="adminResetModal">
   <div class="modal-box">
     <h2>🔑 Redefinir Senha</h2>
@@ -727,6 +778,20 @@
     <input type="text" id="adminNewPassword" placeholder="Digite a nova senha" style="width:100%; padding:12px; border-radius:12px; background:#0a0a1a; border:1px solid #2a2a4a; color:#f0e6d0; margin-bottom:16px;">
     <button class="btn btn-primary" id="adminResetConfirm" style="width:100%; justify-content:center;">Salvar Nova Senha</button>
     <button class="btn btn-cancel-modal" id="adminResetCancel">Cancelar</button>
+  </div>
+</div>
+
+<!-- ========== MODAL DE FEEDBACK ========== -->
+<div class="modal-overlay" id="feedbackModal">
+  <div class="modal-box">
+    <h2>📩 Enviar Feedback</h2>
+    <p>Sua opinião é importante para nós!</p>
+    <label>👤 Nome (opcional)</label>
+    <input type="text" id="feedbackNome" placeholder="Seu nome" readonly>
+    <label>📝 Mensagem</label>
+    <textarea id="feedbackMensagem" rows="4" placeholder="Digite sua sugestão, reclamação ou elogio..." style="width:100%; padding:10px; border-radius:10px; background:#0a0a1a; border:1px solid #2a2a4a; color:#f0e6d0; resize:vertical;"></textarea>
+    <button class="btn btn-primary" id="enviarFeedback" style="width:100%; margin-top:12px; justify-content:center;"><i class="fas fa-paper-plane"></i> Enviar</button>
+    <button class="btn btn-cancel-modal" id="closeFeedback">Cancelar</button>
   </div>
 </div>
 
@@ -749,9 +814,10 @@
   const DIAS_META = 60;
   const META_PERCENT = 200;
   const WEEK_TARGETS = [25, 50, 75, 100, 125, 150, 175, 200];
+  const DEFAULT_ADMIN_PASSWORD = 'admin123';
 
   const PAISES = {
-    MZ: { nome:'Moçambique', flag:'🇲🇿', moeda:'MZN', metodos:['M-Pesa','E-Mola','Depósito Bancário','Cash In/Out'] },
+    MZ: { nome:'Moçambique', flag:'🇲🇿', moeda:'MZN', metodos:['M-Pesa','E-Mola','Transferência Bancária','Cash In/Out'] },
     BR: { nome:'Brasil', flag:'🇧🇷', moeda:'BRL', metodos:['PIX','TED','Boleto','Cartão'] },
     PT: { nome:'Portugal', flag:'🇵🇹', moeda:'EUR', metodos:['MB Way','Transferência Bancária','Débito'] },
     AO: { nome:'Angola', flag:'🇦🇴', moeda:'AOA', metodos:['Multicaixa Express','Transferência Bancária','Depósito'] },
@@ -766,6 +832,12 @@
     pridebet:'https://www.pridebet.com/?ref=seu_afiliado',
     support:'https://wa.me/5511999999999',
     whatsapp:'https://chat.whatsapp.com/SEUGRUPO',
+    youtube:'https://www.youtube.com/c/seu-canal',
+    facebook:'https://www.facebook.com/seu-perfil',
+    twitter:'https://twitter.com/seu-perfil',
+    instagram:'https://www.instagram.com/seu-perfil',
+    linkedin:'https://www.linkedin.com/in/seu-perfil',
+    adminPassword: DEFAULT_ADMIN_PASSWORD,
     groupBlocked:false
   };
 
@@ -803,30 +875,96 @@
   let resetRequests = [];
   let saqueRequests = [];
   let currentUser = null;
+  let notificationQueue = [];
+  let notificationActive = 0;
+  const MAX_NOTIFICATIONS = 3;
+  const NOTIFICATION_DURATION = 2500;
+  let updateInterval = null;
 
   // ==================== NOTIFICAÇÕES ====================
   function showNotification(msg, type = 'info') {
-    const el = document.getElementById('notification');
-    el.textContent = msg;
-    el.className = 'notification ' + type + ' show';
-    clearTimeout(el._timeout);
-    el._timeout = setTimeout(() => el.classList.remove('show'), 4000);
+    notificationQueue.push({ msg, type });
+    processNotificationQueue();
   }
+
+  function processNotificationQueue() {
+    if (notificationActive >= MAX_NOTIFICATIONS) return;
+    if (notificationQueue.length === 0) return;
+    const item = notificationQueue.shift();
+    notificationActive++;
+    const container = document.getElementById('notificationContainer');
+    const el = document.createElement('div');
+    el.className = 'notification-item ' + item.type;
+    el.textContent = item.msg;
+    container.appendChild(el);
+    setTimeout(() => {
+      el.style.animation = 'slideOut 0.5s forwards';
+      setTimeout(() => {
+        el.remove();
+        notificationActive--;
+        processNotificationQueue();
+      }, 500);
+    }, NOTIFICATION_DURATION);
+  }
+
+  // ==================== BOLHAS ====================
+  const nomes = ['João', 'Maria', 'Carlos', 'Ana', 'Pedro', 'Sofia', 'Lucas', 'Mariana', 'Rafael', 'Beatriz', 'Miguel', 'Lara', 'Gustavo', 'Isabela', 'Felipe', 'Manuela'];
+  const acoes = ['depositou 💰', 'ganhou 🎯', 'jogou 🎰', 'conseguiu ✨', 'faturou 🏆', 'atingiu 📈'];
+
+  function gerarBubble() {
+    const bubble = document.createElement('div');
+    bubble.className = 'login-bubble';
+    const nome = nomes[Math.floor(Math.random() * nomes.length)];
+    const acao = acoes[Math.floor(Math.random() * acoes.length)];
+    const percent = (Math.random() * 15 + 1).toFixed(1);
+    const x = Math.random() * 70 + 10;
+    const y = Math.random() * 70 + 10;
+    const duracao = 10 + Math.random() * 15;
+    const delay = Math.random() * 5;
+    bubble.style.left = x + '%';
+    bubble.style.top = y + '%';
+    bubble.style.animationDuration = duracao + 's';
+    bubble.style.animationDelay = delay + 's';
+    bubble.innerHTML = `<i class="fas fa-user-circle"></i> ${nome} ${acao} <span class="highlight">${percent}%</span>`;
+    document.getElementById('loginBubbles').appendChild(bubble);
+  }
+  for (let i = 0; i < 15; i++) { setTimeout(gerarBubble, i * 300); }
 
   // ==================== FIREBASE HELPERS ====================
   function getRef(path) { return db.ref(path); }
   async function readData(path) {
-    const snapshot = await getRef(path).once('value');
-    return snapshot.val();
+    try {
+      const snapshot = await getRef(path).once('value');
+      return snapshot.val();
+    } catch (e) {
+      console.warn('Erro ao ler dados de', path, e);
+      return null;
+    }
   }
-  function writeData(path, data) { return getRef(path).set(data); }
-  function updateData(path, data) { return getRef(path).update(data); }
+  async function writeData(path, data) {
+    try {
+      await getRef(path).set(data);
+    } catch (e) {
+      console.warn('Erro ao escrever dados em', path, e);
+    }
+  }
+  async function pushData(path, data) {
+    try {
+      const ref = await getRef(path).push(data);
+      return ref.key;
+    } catch (e) {
+      console.warn('Erro ao enviar dados para', path, e);
+      return null;
+    }
+  }
 
   async function loadUserData(numero) {
+    if (!numero) return null;
     const data = await readData('userData/' + numero);
     return data || null;
   }
   async function saveUserData(numero, data) {
+    if (!numero) return;
     await writeData('userData/' + numero, data);
   }
   async function getAllUsersData() {
@@ -838,8 +976,8 @@
       const data = await loadUserData(numero);
       result.push({
         numero: numero,
-        nome: user.nome,
-        senha: user.senha,
+        nome: user.nome || 'Anônimo',
+        senha: user.senha || '',
         country: user.country || 'MZ',
         percent: data ? data.percent || 0 : 0,
         startDate: data ? data.startDate : null,
@@ -852,7 +990,7 @@
     return result;
   }
 
-  // ==================== CARREGAR ESTADO DO USUÁRIO ATUAL ====================
+  // ==================== CARREGAR ESTADO ====================
   async function loadState() {
     if (!currentUser || !currentUser.numero) return;
     const data = await loadUserData(currentUser.numero);
@@ -913,19 +1051,79 @@
     } else {
       adminConfig = { ...DEFAULT_LINKS };
     }
-    ['adminOlabet','adminPlacard','admin888bet','adminElefante','adminPride','adminSupport','adminWhatsapp'].forEach(id => {
-      const key = id.replace('admin','').toLowerCase();
-      document.getElementById(id).value = adminConfig[key] || '';
-    });
+    if (!adminConfig.adminPassword) adminConfig.adminPassword = DEFAULT_ADMIN_PASSWORD;
+
+    const mapIds = {
+      adminOlabet:'olabet', adminPlacard:'placard', admin888bet:'888bet',
+      adminElefante:'elefantebet', adminPride:'pridebet',
+      adminSupport:'support', adminWhatsapp:'whatsapp',
+      adminYoutube:'youtube', adminFacebook:'facebook',
+      adminTwitter:'twitter', adminInstagram:'instagram', adminLinkedin:'linkedin'
+    };
+    for (const id in mapIds) {
+      const el = document.getElementById(id);
+      if (el) el.value = adminConfig[mapIds[id]] || '';
+    }
+    updateSocialLinks();
   }
 
   async function saveAdminConfig() {
-    ['adminOlabet','adminPlacard','admin888bet','adminElefante','adminPride','adminSupport','adminWhatsapp'].forEach(id => {
-      const key = id.replace('admin','').toLowerCase();
-      adminConfig[key] = document.getElementById(id).value.trim();
-    });
+    const mapIds = {
+      adminOlabet:'olabet', adminPlacard:'placard', admin888bet:'888bet',
+      adminElefante:'elefantebet', adminPride:'pridebet',
+      adminSupport:'support', adminWhatsapp:'whatsapp',
+      adminYoutube:'youtube', adminFacebook:'facebook',
+      adminTwitter:'twitter', adminInstagram:'instagram', adminLinkedin:'linkedin'
+    };
+    for (const id in mapIds) {
+      const el = document.getElementById(id);
+      if (el) adminConfig[mapIds[id]] = el.value.trim();
+    }
     await writeData('adminConfig', adminConfig);
+    updateSocialLinks();
     showNotification('Configurações salvas!', 'success');
+  }
+
+  document.getElementById('adminChangePasswordBtn').addEventListener('click', async function() {
+    const nova = document.getElementById('adminNewPasswordField').value;
+    const confirmar = document.getElementById('adminConfirmPasswordField').value;
+    if (!nova || !confirmar) {
+      showNotification('Preencha ambos os campos.', 'warning');
+      return;
+    }
+    if (nova !== confirmar) {
+      showNotification('As senhas não coincidem.', 'error');
+      return;
+    }
+    if (nova.length < 3) {
+      showNotification('A senha deve ter pelo menos 3 caracteres.', 'warning');
+      return;
+    }
+    adminConfig.adminPassword = nova;
+    await writeData('adminConfig', adminConfig);
+    showNotification('Senha do administrador alterada com sucesso!', 'success');
+    document.getElementById('adminNewPasswordField').value = '';
+    document.getElementById('adminConfirmPasswordField').value = '';
+  });
+
+  function updateSocialLinks() {
+    const youtube = adminConfig.youtube || '#';
+    const facebook = adminConfig.facebook || '#';
+    const twitter = adminConfig.twitter || '#';
+    const instagram = adminConfig.instagram || '#';
+    const linkedin = adminConfig.linkedin || '#';
+    const ytBtn = document.getElementById('socialYoutubeBtn');
+    const ytLink = document.getElementById('socialYoutube');
+    const fbLink = document.getElementById('socialFacebook');
+    const twLink = document.getElementById('socialTwitter');
+    const igLink = document.getElementById('socialInstagram');
+    const liLink = document.getElementById('socialLinkedin');
+    if (ytBtn) ytBtn.href = youtube;
+    if (ytLink) ytLink.href = youtube;
+    if (fbLink) fbLink.href = facebook;
+    if (twLink) twLink.href = twitter;
+    if (igLink) igLink.href = instagram;
+    if (liLink) liLink.href = linkedin;
   }
 
   // ==================== RESET REQUESTS ====================
@@ -948,6 +1146,7 @@
 
   function renderResetRequests() {
     const container = document.getElementById('resetRequestsList');
+    if (!container) return;
     const pendentes = resetRequests.filter(r => !r.resolvido);
     if (pendentes.length === 0) {
       container.innerHTML = '<p style="color:#666; font-size:13px;">Nenhuma solicitação pendente</p>';
@@ -1018,6 +1217,7 @@
 
   function renderSaqueRequests() {
     const container = document.getElementById('saqueRequestsList');
+    if (!container) return;
     const pendentes = saqueRequests.filter(r => !r.resolvido);
     if (pendentes.length === 0) {
       container.innerHTML = '<p style="color:#666; font-size:13px;">Nenhuma solicitação pendente</p>';
@@ -1046,6 +1246,7 @@
 
   function renderSaqueHistory() {
     const container = document.getElementById('saqueHistoryList');
+    if (!container) return;
     const historico = saqueRequests.filter(r => r.resolvido);
     if (historico.length === 0) {
       container.innerHTML = '<p style="color:#666; font-size:13px;">Nenhum histórico</p>';
@@ -1071,6 +1272,7 @@
   window.aprovarSaque = async function(idx) {
     if (confirm('Aprovar esta solicitação de saque?')) {
       const req = saqueRequests[idx];
+      if (!req) return;
       req.resolvido = true;
       req.status = 'aprovado';
       await saveSaqueRequests();
@@ -1098,6 +1300,7 @@
   window.rejeitarSaque = async function(idx) {
     if (confirm('Rejeitar esta solicitação de saque?')) {
       const req = saqueRequests[idx];
+      if (!req) return;
       req.resolvido = true;
       req.status = 'rejeitado';
       await saveSaqueRequests();
@@ -1105,7 +1308,65 @@
     }
   };
 
+  // ==================== FEEDBACK ====================
+  async function loadFeedbacks() {
+    const saved = await readData('feedbacks');
+    const feedbacksArray = saved ? Object.keys(saved).map(key => ({ id: key, ...saved[key] })) : [];
+    renderFeedbacks(feedbacksArray);
+  }
+
+  function renderFeedbacks(feedbacks) {
+    const container = document.getElementById('feedbackList');
+    if (!container) return;
+    const naoLidas = feedbacks.filter(f => !f.lido);
+    if (naoLidas.length === 0) {
+      container.innerHTML = '<p style="color:#666; font-size:13px;">Nenhum feedback pendente</p>';
+      return;
+    }
+    container.innerHTML = '';
+    naoLidas.forEach((fb, idx) => {
+      const div = document.createElement('div');
+      div.className = 'feedback-item';
+      div.innerHTML = `
+        <div class="info">
+          <strong>${fb.nome || 'Anônimo'}</strong> - ${new Date(fb.data).toLocaleString()}<br>
+          <span style="color:#b0a8c0;">${fb.mensagem}</span>
+        </div>
+        <div class="actions">
+          <button class="btn btn-success" style="padding:4px 12px; font-size:12px;" onclick="marcarFeedbackLido('${fb.id}')">✅ Já Li</button>
+        </div>
+      `;
+      container.appendChild(div);
+    });
+  }
+
+  window.marcarFeedbackLido = async function(id) {
+    if (confirm('Marcar este feedback como lido?')) {
+      await db.ref('feedbacks/' + id + '/lido').set(true);
+      showNotification('Feedback marcado como lido.', 'success');
+      loadFeedbacks();
+    }
+  };
+
   // ==================== BANNERS ====================
+  const DEFAULT_BANNERS = [
+    { id:1, imageUrl:'https://via.placeholder.com/400x200/1a1a2e/d4af37?text=Modelo+Maputo', title:'🔥 Modelo Maputo', description:'A mais bela de Moçambique', active:true, vip:true },
+    { id:2, imageUrl:'https://via.placeholder.com/400x200/1a1a2e/d4af37?text=Rainha+de+Gaza', title:'👑 Rainha de Gaza', description:'Exclusividade e luxo', active:true, vip:true },
+    { id:3, imageUrl:'https://via.placeholder.com/400x200/1a1a2e/d4af37?text=Estrela+Nampula', title:'✨ Estrela de Nampula', description:'Conteúdo premium', active:true, vip:true },
+    { id:4, imageUrl:'https://via.placeholder.com/400x200/1a1a2e/d4af37?text=Dama+de+Beira', title:'💃 Dama de Beira', description:'Elegância', active:true, vip:true },
+    { id:5, imageUrl:'https://via.placeholder.com/400x200/1a1a2e/d4af37?text=Gala+Maputo', title:'🕺 Galã de Maputo', description:'O mais cobiçado', active:true, vip:true },
+    { id:6, imageUrl:'https://via.placeholder.com/400x200/1a1a2e/d4af37?text=Principe+Gaza', title:'🤴 Príncipe de Gaza', description:'Realeza', active:true, vip:true },
+    { id:7, imageUrl:'https://via.placeholder.com/400x200/1a1a2e/d4af37?text=Sereia+Inhambane', title:'🧜‍♀️ Sereia de Inhambane', description:'Beleza do oceano', active:true, vip:true },
+    { id:8, imageUrl:'https://via.placeholder.com/400x200/1a1a2e/d4af37?text=Guerreiro+Tete', title:'⚔️ Guerreiro de Tete', description:'Força', active:true, vip:true },
+    { id:9, imageUrl:'https://via.placeholder.com/400x200/1a1a2e/d4af37?text=Flor+Quelimane', title:'🌺 Flor de Quelimane', description:'Suavidade', active:true, vip:true },
+    { id:10, imageUrl:'https://via.placeholder.com/400x200/1a1a2e/d4af37?text=Idolo+Pemba', title:'🌟 Ídolo de Pemba', description:'Fenômeno local', active:true, vip:true },
+    { id:11, imageUrl:'https://via.placeholder.com/400x200/1a1a2e/d4af37?text=Deusa+Maputo', title:'🌙 Deusa de Maputo', description:'Divina', active:true, vip:true },
+    { id:12, imageUrl:'https://via.placeholder.com/400x200/1a1a2e/d4af37?text=Rei+Gaza', title:'👑 Rei de Gaza', description:'Soberano do sul', active:true, vip:true },
+    { id:13, imageUrl:'https://via.placeholder.com/400x200/1a1a2e/d4af37?text=Musa+Nampula', title:'🎭 Musa de Nampula', description:'Arte e sensualidade', active:true, vip:true },
+    { id:14, imageUrl:'https://via.placeholder.com/400x200/1a1a2e/d4af37?text=Pantera+Beira', title:'🐆 Pantera de Beira', description:'Feroz', active:true, vip:true },
+    { id:15, imageUrl:'https://via.placeholder.com/400x200/1a1a2e/d4af37?text=Fenix+Maputo', title:'🔥 Fênix de Maputo', description:'Renascimento', active:true, vip:true }
+  ];
+
   async function loadBanners() {
     const saved = await readData('banners');
     if (saved) {
@@ -1117,19 +1378,24 @@
     while (banners.length < 15) {
       banners.push({ id: Date.now()+banners.length, imageUrl:'https://via.placeholder.com/400x200/1a1a2e/d4af37?text=Banner'+(banners.length+1), title:'Banner '+(banners.length+1), description:'Descrição', active:true, vip:false });
     }
-    renderBannerCarousel(); renderBannerAdminList(); startAutoRotate();
+    renderBannerCarousel();
+    renderBannerAdminList();
+    startAutoRotate();
   }
 
   async function saveBanners() {
     const obj = {};
     banners.forEach((b,i) => { obj[i] = b; });
     await writeData('banners', obj);
-    renderBannerCarousel(); renderBannerAdminList(); startAutoRotate();
+    renderBannerCarousel();
+    renderBannerAdminList();
+    startAutoRotate();
   }
 
   function renderBannerCarousel() {
     const slidesWrapper = document.getElementById('bannerSlides');
     const dotsContainer = document.getElementById('bannerDots');
+    if (!slidesWrapper || !dotsContainer) return;
     const activeBanners = banners.filter(b => b.active !== false);
     slidesWrapper.innerHTML = ''; dotsContainer.innerHTML = '';
     if (activeBanners.length === 0) {
@@ -1177,7 +1443,8 @@
     if (activeBanners.length === 0) return;
     if (index < 0) index = activeBanners.length - 1;
     if (index >= activeBanners.length) index = 0;
-    currentBannerIndex = index; updateBannerVisibility();
+    currentBannerIndex = index;
+    updateBannerVisibility();
   }
 
   function startAutoRotate() {
@@ -1188,7 +1455,12 @@
     }, 4000);
   }
 
-  function resetAutoRotate() { if (autoRotateTimer) { clearInterval(autoRotateTimer); startAutoRotate(); } }
+  function resetAutoRotate() {
+    if (autoRotateTimer) {
+      clearInterval(autoRotateTimer);
+      startAutoRotate();
+    }
+  }
 
   document.getElementById('bannerPrev').addEventListener('click', () => { const ab = banners.filter(b=>b.active!==false); if(ab.length===0)return; goToBanner(currentBannerIndex-1); resetAutoRotate(); });
   document.getElementById('bannerNext').addEventListener('click', () => { const ab = banners.filter(b=>b.active!==false); if(ab.length===0)return; goToBanner(currentBannerIndex+1); resetAutoRotate(); });
@@ -1196,6 +1468,7 @@
   // ==================== ADMIN BANNERS ====================
   function renderBannerAdminList() {
     const container = document.getElementById('bannerAdminList');
+    if (!container) return;
     container.innerHTML = '';
     banners.forEach(b => {
       const div = document.createElement('div');
@@ -1226,17 +1499,19 @@
       `;
       container.appendChild(div);
       const fileInput = div.querySelector(`#fileInput-${b.id}`);
-      fileInput.addEventListener('change', function(e) {
-        const file = e.target.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = function(ev) {
-          const dataUrl = ev.target.result;
-          const banner = banners.find(bn => bn.id === b.id);
-          if (banner) { banner.imageUrl = dataUrl; saveBanners(); const preview = document.getElementById(`preview-${b.id}`); if (preview) preview.src = dataUrl; document.getElementById(`fileName-${b.id}`).textContent = file.name; }
-        };
-        reader.readAsDataURL(file);
-      });
+      if (fileInput) {
+        fileInput.addEventListener('change', function(e) {
+          const file = e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = function(ev) {
+            const dataUrl = ev.target.result;
+            const banner = banners.find(bn => bn.id === b.id);
+            if (banner) { banner.imageUrl = dataUrl; saveBanners(); const preview = document.getElementById(`preview-${b.id}`); if (preview) preview.src = dataUrl; document.getElementById(`fileName-${b.id}`).textContent = file.name; }
+          };
+          reader.readAsDataURL(file);
+        });
+      }
     });
     container.querySelectorAll('input[data-field]').forEach(input => {
       input.addEventListener('change', function() {
@@ -1354,15 +1629,20 @@
   // ==================== JOGOS ====================
   function renderGamesTab(platform) {
     const container = document.getElementById('tabContentContainer');
+    if (!container) return;
     let tabDiv = document.getElementById(`tab-${platform}`);
     if (!tabDiv) {
-      tabDiv = document.createElement('div'); tabDiv.id = `tab-${platform}`; tabDiv.className = 'tab-content';
+      tabDiv = document.createElement('div');
+      tabDiv.id = `tab-${platform}`;
+      tabDiv.className = 'tab-content';
       container.appendChild(tabDiv);
     }
     if (tabDiv.children.length === 0) {
-      const grid = document.createElement('div'); grid.className = 'games-grid';
+      const grid = document.createElement('div');
+      grid.className = 'games-grid';
       GAMES.forEach(game => {
-        const div = document.createElement('div'); div.className = 'game-item';
+        const div = document.createElement('div');
+        div.className = 'game-item';
         div.innerHTML = `<div class="shine"></div><div class="icon">${game.icon}</div><div class="name">${game.name}</div>`;
         div.addEventListener('click', () => openPlatformModal(game.id, platform));
         grid.appendChild(div);
@@ -1375,7 +1655,8 @@
 
   function openPlatformModal(gameId, platform) {
     if (state.dailyGames >= 5) { showNotification('Limite de 5 jogos/dia.', 'warning'); return; }
-    selectedGameId = gameId; selectedPlatform = platform;
+    selectedGameId = gameId;
+    selectedPlatform = platform;
     const game = GAMES.find(g => g.id === gameId);
     document.getElementById('gameNameDisplay').textContent = `${game.icon} ${game.name}`;
     document.getElementById('platformModal').classList.add('active');
@@ -1398,7 +1679,8 @@
             if (checkinGained) showNotification('✅ Check-in validado! +1.5%', 'success');
           }
           if (state.dailyGames >= 5 && !state.validationDone) {
-            state.validationDone = true; await saveState();
+            state.validationDone = true;
+            await saveState();
             showNotification('🎉 PARABÉNS! Você depositou e jogou 5 vezes! Conta validada!', 'success');
           }
           updateUI();
@@ -1415,7 +1697,8 @@
     else showNotification('Selecione uma plataforma.', 'warning');
   });
   document.getElementById('cancelPlatform').addEventListener('click', function() {
-    document.getElementById('platformModal').classList.remove('active'); selectedGameId = null;
+    document.getElementById('platformModal').classList.remove('active');
+    selectedGameId = null;
   });
 
   // ==================== CONVITES ====================
@@ -1426,9 +1709,20 @@
   }
 
   function copyInvite() {
-    const link = document.getElementById('inviteLink').textContent;
-    if (navigator.clipboard) { navigator.clipboard.writeText(link).then(() => showNotification('Link copiado!', 'success')).catch(()=>{}); }
-    else { const input = document.createElement('input'); input.value=link; document.body.appendChild(input); input.select(); document.execCommand('copy'); document.body.removeChild(input); showNotification('Link copiado!', 'success'); }
+    const link = document.getElementById('inviteLink');
+    if (!link) return;
+    const text = link.textContent;
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(text).then(() => showNotification('Link copiado!', 'success')).catch(()=>{});
+    } else {
+      const input = document.createElement('input');
+      input.value = text;
+      document.body.appendChild(input);
+      input.select();
+      document.execCommand('copy');
+      document.body.removeChild(input);
+      showNotification('Link copiado!', 'success');
+    }
   }
 
   // ==================== DEPÓSITO ====================
@@ -1477,13 +1771,15 @@
     const pais = PAISES[state.country] || PAISES.MZ;
     document.getElementById('saquePais').value = `${pais.flag} ${pais.nome}`;
     const select = document.getElementById('saqueMetodoSelect');
-    select.innerHTML = '';
-    pais.metodos.forEach(m => {
-      const opt = document.createElement('option');
-      opt.value = m;
-      opt.textContent = m;
-      select.appendChild(opt);
-    });
+    if (select) {
+      select.innerHTML = '';
+      pais.metodos.forEach(m => {
+        const opt = document.createElement('option');
+        opt.value = m;
+        opt.textContent = m;
+        select.appendChild(opt);
+      });
+    }
     document.getElementById('saqueDados').value = '';
     document.getElementById('saqueObs').value = '';
     document.getElementById('saqueModal').classList.add('active');
@@ -1528,6 +1824,42 @@
     if (e.target === this) this.classList.remove('active');
   });
 
+  // ==================== FEEDBACK ENVIO ====================
+  document.getElementById('btnFeedback').addEventListener('click', function() {
+    const nome = state.username || '';
+    document.getElementById('feedbackNome').value = nome;
+    document.getElementById('feedbackMensagem').value = '';
+    document.getElementById('feedbackModal').classList.add('active');
+  });
+
+  document.getElementById('closeFeedback').addEventListener('click', function() {
+    document.getElementById('feedbackModal').classList.remove('active');
+  });
+  document.getElementById('feedbackModal').addEventListener('click', function(e) {
+    if (e.target === this) this.classList.remove('active');
+  });
+
+  document.getElementById('enviarFeedback').addEventListener('click', async function() {
+    const mensagem = document.getElementById('feedbackMensagem').value.trim();
+    if (!mensagem) {
+      showNotification('Digite uma mensagem.', 'warning');
+      return;
+    }
+    const nome = document.getElementById('feedbackNome').value.trim() || 'Anônimo';
+    const feedback = {
+      nome: nome,
+      mensagem: mensagem,
+      data: new Date().toISOString(),
+      lido: false
+    };
+    await pushData('feedbacks', feedback);
+    showNotification('Feedback enviado com sucesso! Obrigado.', 'success');
+    document.getElementById('feedbackModal').classList.remove('active');
+    if (document.getElementById('page-admin').classList.contains('active')) {
+      loadFeedbacks();
+    }
+  });
+
   // ==================== UI ====================
   function updateUI() {
     const percent = state.percent || 0;
@@ -1538,8 +1870,10 @@
 
     const checkinDone = isCheckinValidatedToday();
     const statusEl = document.getElementById('checkinStatus');
-    if (checkinDone) { statusEl.textContent = '✅ Validado hoje!'; statusEl.className = 'status done'; }
-    else { statusEl.textContent = '⏳ Validar após jogar'; statusEl.className = 'status pending'; }
+    if (statusEl) {
+      if (checkinDone) { statusEl.textContent = '✅ Validado hoje!'; statusEl.className = 'status done'; }
+      else { statusEl.textContent = '⏳ Validar após jogar'; statusEl.className = 'status pending'; }
+    }
 
     document.getElementById('dailyGamesCount').textContent = state.dailyGames || 0;
     document.getElementById('validationProgress').textContent = Math.min(state.dailyGames, 5);
@@ -1555,7 +1889,8 @@
     document.getElementById('inviteCount').textContent = state.invites;
     const inviteReady = state.invites >= 10 && !state.inviteBonusClaimed;
     document.getElementById('inviteBonusStatus').textContent = state.inviteBonusClaimed ? '✅ Reivindicado' : (inviteReady ? '🎯 Pronto!' : `${state.invites}/10`);
-    document.getElementById('claimInviteBonus').disabled = !inviteReady;
+    const claimBtn = document.getElementById('claimInviteBonus');
+    if (claimBtn) claimBtn.disabled = !inviteReady;
     document.getElementById('inviteLink').textContent = generateInviteLink();
 
     document.getElementById('percentDisplay').textContent = percent.toFixed(1)+'%';
@@ -1563,21 +1898,26 @@
     document.getElementById('countryMethodsDisplay').textContent = `${pais.flag} Métodos: ${pais.metodos.join(', ')}`;
 
     const saqueCard = document.getElementById('saqueCard');
-    if (state.percent > 0) saqueCard.style.display = 'block';
-    else saqueCard.style.display = 'none';
+    if (saqueCard) {
+      if (state.percent > 0) saqueCard.style.display = 'block';
+      else saqueCard.style.display = 'none';
+    }
 
     const whatsappLink = adminConfig.whatsapp || '#';
     const area = document.getElementById('whatsappGroupArea');
-    if (adminConfig.groupBlocked) {
-      area.innerHTML = `<p style="color:#e74c3c;"><i class="fas fa-lock"></i> Grupo bloqueado.</p>`;
-    } else {
-      area.innerHTML = `<a href="${whatsappLink}" target="_blank" class="btn btn-success" style="text-decoration:none;"><i class="fab fa-whatsapp"></i> Entrar no Grupo VIP</a>`;
+    if (area) {
+      if (adminConfig.groupBlocked) {
+        area.innerHTML = `<p style="color:#e74c3c;"><i class="fas fa-lock"></i> Grupo bloqueado.</p>`;
+      } else {
+        area.innerHTML = `<a href="${whatsappLink}" target="_blank" class="btn btn-success" style="text-decoration:none;"><i class="fab fa-whatsapp"></i> Entrar no Grupo VIP</a>`;
+      }
     }
   }
 
   // ==================== USERS LIST (ADMIN) ====================
   async function renderUsersList() {
     const container = document.getElementById('usersList');
+    if (!container) return;
     const users = await getAllUsersData();
     if (users.length === 0) {
       container.innerHTML = '<p style="color:#666; font-size:13px;">Nenhum usuário cadastrado.</p>';
@@ -1602,7 +1942,7 @@
     });
   }
 
-  // ==================== ADMIN RESET ====================
+  // ==================== ADMIN RESET (usuário) ====================
   let adminResetTarget = null;
 
   window.abrirResetAdmin = function(numero) {
@@ -1661,13 +2001,17 @@
       const tab = this.dataset.adminTab;
       document.querySelectorAll('.admin-tab-content').forEach(c => c.classList.remove('active'));
       document.querySelector(`.admin-tab-content[data-admin-content="${tab}"]`).classList.add('active');
+      if (tab === 'feedbacks') {
+        loadFeedbacks();
+      }
     });
   });
 
   // ==================== NAVEGAÇÃO ====================
   function navigateTo(page) {
     document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-    document.getElementById('page-'+page).classList.add('active');
+    const target = document.getElementById('page-'+page);
+    if (target) target.classList.add('active');
     document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
     const navBtn = document.querySelector(`.nav-item[data-page="${page}"]`);
     if (navBtn) navBtn.classList.add('active');
@@ -1682,6 +2026,7 @@
       renderResetRequests();
       renderSaqueRequests();
       renderUsersList();
+      loadFeedbacks();
     }
   }
 
@@ -1712,9 +2057,11 @@
     }
   });
 
-  document.getElementById('passwordConfirm').addEventListener('click', function() {
+  document.getElementById('passwordConfirm').addEventListener('click', async function() {
     const pass = document.getElementById('adminPasswordInput').value;
-    if (pass === 'admin123') {
+    const config = await readData('adminConfig');
+    const adminPass = config && config.adminPassword ? config.adminPassword : DEFAULT_ADMIN_PASSWORD;
+    if (pass === adminPass) {
       document.getElementById('passwordModal').classList.remove('active');
       document.getElementById('adminNavBtn').style.display = 'block';
       navigateTo('admin');
@@ -1722,6 +2069,7 @@
       showNotification('Senha incorreta!', 'error');
     }
   });
+
   document.getElementById('passwordCancel').addEventListener('click', function() { document.getElementById('passwordModal').classList.remove('active'); });
   document.getElementById('passwordModal').addEventListener('click', function(e) { if (e.target === this) this.classList.remove('active'); });
 
@@ -1801,7 +2149,6 @@
     cadastroMode.classList.remove('hidden');
   });
 
-  // Inicializar mostrando apenas login
   loginMode.classList.remove('hidden');
   cadastroMode.classList.add('hidden');
   tabLoginBtn.classList.add('active');
@@ -1861,7 +2208,8 @@
 
     document.getElementById('loginScreen').classList.add('hidden');
     document.getElementById('appWrapper').classList.add('active');
-    updateUI(); startAutoRotate();
+    updateUI();
+    startAutoRotate();
     showNotification('Conta criada com sucesso!', 'success');
   });
 
@@ -1902,52 +2250,61 @@
 
     document.getElementById('loginScreen').classList.add('hidden');
     document.getElementById('appWrapper').classList.add('active');
-    updateUI(); startAutoRotate();
+    updateUI();
+    startAutoRotate();
     showNotification('Bem-vindo de volta, ' + state.username + '!', 'success');
   });
 
   // ==================== INICIALIZAÇÃO ====================
   async function init() {
-    await loadAdminConfig();
-    await loadBanners();
-    await loadResetRequests();
-    await loadSaqueRequests();
+    try {
+      await loadAdminConfig();
+      await loadBanners();
+      await loadResetRequests();
+      await loadSaqueRequests();
+      await loadFeedbacks();
 
-    renderGamesTab('olabet');
-    updateUI();
+      renderGamesTab('olabet');
+      updateUI();
 
-    document.getElementById('loginScreen').classList.remove('hidden');
-    document.getElementById('appWrapper').classList.remove('active');
+      document.getElementById('loginScreen').classList.remove('hidden');
+      document.getElementById('appWrapper').classList.remove('active');
 
-    const now = new Date();
-    if (state.lastCheckin) {
-      const last = new Date(state.lastCheckin);
-      if (last.toDateString() !== now.toDateString()) {
+      const now = new Date();
+      if (state.lastCheckin) {
+        const last = new Date(state.lastCheckin);
+        if (last.toDateString() !== now.toDateString()) {
+          state.dailyGames = 0;
+          state.gamesPlayed = [];
+          await saveState();
+          updateUI();
+        }
+      } else {
         state.dailyGames = 0;
         state.gamesPlayed = [];
         await saveState();
         updateUI();
       }
-    } else {
-      state.dailyGames = 0;
-      state.gamesPlayed = [];
-      await saveState();
-      updateUI();
-    }
 
-    await checkWeeklyBonus();
-    setInterval(updateUI, 60000);
+      await checkWeeklyBonus();
 
-    const params = new URLSearchParams(window.location.search);
-    if (params.has('ref')) {
-      if (!sessionStorage.getItem('ref_processed')) {
-        sessionStorage.setItem('ref_processed', '1');
-        state.invites += 1;
-        await saveState();
-        updateUI();
-        await checkInviteBonus();
-        showNotification('🎉 Um amigo se cadastrou pelo seu link! +1 convite.', 'success');
+      if (updateInterval) clearInterval(updateInterval);
+      updateInterval = setInterval(updateUI, 60000);
+
+      const params = new URLSearchParams(window.location.search);
+      if (params.has('ref')) {
+        if (!sessionStorage.getItem('ref_processed')) {
+          sessionStorage.setItem('ref_processed', '1');
+          state.invites += 1;
+          await saveState();
+          updateUI();
+          await checkInviteBonus();
+          showNotification('🎉 Um amigo se cadastrou pelo seu link! +1 convite.', 'success');
+        }
       }
+    } catch (e) {
+      console.error('Erro na inicialização:', e);
+      showNotification('Erro ao carregar dados. Recarregue a página.', 'error');
     }
   }
 
